@@ -81,6 +81,69 @@ function cottage(g, x, y, wall, roof, litWindow) {
   rect(g, x + 46, y + 24, 16, 34, "#5a3d24");
 }
 
+function waveLines(g, roundIndex) {
+  // Short white strokes scattered on the water, denser near
+  // the pier where the boats rock. Positions come from a
+  // fixed arithmetic pattern, so both paintings match and
+  // every repaint is identical.
+  g.strokeStyle = "rgba(255,255,255,0.4)";
+  g.lineWidth = 2;
+  for (let i = 0; i < 34; i++) {
+    const x = (i * 67 + roundIndex * 13) % (W - 40);
+    const y = 292 + ((i * 41) % 112);
+    const len = 14 + (i % 4) * 7;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.quadraticCurveTo(x + len / 2, y - 4, x + len, y);
+    g.stroke();
+  }
+}
+
+function sunPath(g, round) {
+  // A glittering path under the sun or moon: short gold
+  // dashes widening as they come toward the viewer.
+  g.fillStyle = "rgba(255,217,138,0.55)";
+  for (let i = 0; i < 12; i++) {
+    const y = 288 + i * 10;
+    const spread = 8 + i * 5;
+    const x = round.sun[0] - spread / 2 + ((i * 29) % 17) - 8;
+    g.fillRect(x, y, spread, 3);
+  }
+}
+
+function distantHills(g, roundIndex) {
+  // Low hills behind the cottages, tinted by the hour so
+  // dawn reads warm, noon pale and dusk almost silhouette.
+  const cols = ["#c98a6b", "#7fae9b", "#4a3d63"];
+  g.fillStyle = cols[roundIndex];
+  g.beginPath();
+  g.moveTo(330, 280);
+  g.quadraticCurveTo(420, 196, 500, 246);
+  g.quadraticCurveTo(540, 266, 560, 258);
+  g.lineTo(560, 280);
+  g.closePath();
+  g.fill();
+  g.beginPath();
+  g.moveTo(0, 280);
+  g.quadraticCurveTo(70, 226, 150, 262);
+  g.quadraticCurveTo(200, 280, 240, 280);
+  g.closePath();
+  g.fill();
+}
+
+function pierPosts(g) {
+  // Dark posts under both piers, evenly spaced, with pale
+  // caps where the lamplight catches them.
+  for (let x = 18; x < 190; x += 42) {
+    rect(g, x, 350, 9, 44, "#5a3d24");
+    rect(g, x, 350, 9, 6, "#8a6742");
+  }
+  for (let x = 446; x < 560; x += 42) {
+    rect(g, x, 334, 9, 40, "#5a3d24");
+    rect(g, x, 334, 9, 6, "#8a6742");
+  }
+}
+
 export function paintHarbor(g, roundIndex, changed) {
   const round = ROUNDS[roundIndex];
   const has = (id) => changed.has(id);
@@ -90,6 +153,7 @@ export function paintHarbor(g, roundIndex, changed) {
   g.fillStyle = grad;
   g.fillRect(0, 0, W, 280);
   disc(g, round.sun[0], round.sun[1], 30, round.sunCol);
+  distantHills(g, roundIndex);
   cloud(g, 150, 66, "rgba(255,255,255,0.85)");
   cloud(g, 430, 130, "rgba(255,255,255,0.7)");
   // Gulls: the bird spot removes the middle one.
@@ -115,6 +179,8 @@ export function paintHarbor(g, roundIndex, changed) {
   }
   // Sea, with light flecks.
   rect(g, 0, 280, W, H - 280, round.sea);
+  sunPath(g, round);
+  waveLines(g, roundIndex);
   g.fillStyle = "rgba(255,255,255,0.35)";
   for (let i = 0; i < 26; i++) {
     const x = (i * 83) % W;
@@ -126,6 +192,7 @@ export function paintHarbor(g, roundIndex, changed) {
   boat(g, 268, 268, "#33506b", "#ffe3a3", !has("sail"));
   boat(g, 372, 306, "#a34a3a", "#f4ead8", true);
   // Pier, crates and lantern.
+  pierPosts(g);
   rect(g, 0, 336, 190, 14, "#8a6742");
   rect(g, 430, 322, 130, 12, "#8a6742");
   if (!has("crate")) rect(g, 44, 300, 38, 36, "#b5854d");
