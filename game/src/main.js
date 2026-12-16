@@ -44,6 +44,7 @@ function round() {
 }
 
 function remaining() {
+  // Unfound spots, in the round's own order; hints take the first.
   return round().spots.filter((id) => !game.caught.has(id));
 }
 

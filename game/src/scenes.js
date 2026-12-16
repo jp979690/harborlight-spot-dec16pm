@@ -50,6 +50,7 @@ function tri(g, x1, y1, x2, y2, x3, y3, col) {
   g.fill();
 }
 
+// Puffy three-disc cloud, reused across all three hours.
 function cloud(g, x, y, col) {
   disc(g, x, y, 22, col);
   disc(g, x + 26, y + 5, 17, col);
