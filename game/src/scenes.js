@@ -144,6 +144,52 @@ function pierPosts(g) {
   }
 }
 
+function ropeCoils(g) {
+  // Coiled ropes on the pier boards: three shrinking rings
+  // in tarred brown, one by the crates and one by the lamp.
+  for (const [x, y] of [[128, 330], [468, 316]]) {
+    for (let r = 13; r >= 5; r -= 4) {
+      g.strokeStyle = "#7a5a36";
+      g.lineWidth = 3;
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.stroke();
+    }
+  }
+}
+
+function fishCrates(g) {
+  // Stacked fish boxes waiting for the morning market,
+  // slatted sides suggested with two darker lines each.
+  for (const [x, y] of [[18, 306], [18, 278], [452, 292]]) {
+    rect(g, x, y, 34, 26, "#a8b8c0");
+    rect(g, x, y + 8, 34, 3, "#7d939e");
+    rect(g, x, y + 17, 34, 3, "#7d939e");
+  }
+}
+
+function windowGlow(g, roundIndex) {
+  // At dusk the cottage windows spill warm light onto the
+  // shore path; at dawn it is a faint wash, at noon none.
+  if (roundIndex === 1) return;
+  const alpha = roundIndex === 2 ? 0.35 : 0.16;
+  g.fillStyle = `rgba(255,217,138,${alpha})`;
+  g.beginPath();
+  g.moveTo(420, 214);
+  g.lineTo(438, 214);
+  g.lineTo(456, 262);
+  g.lineTo(404, 262);
+  g.closePath();
+  g.fill();
+}
+
+function mastFlags(g) {
+  // Small pennants on the outer boats, fluttering the same
+  // way in both paintings so they never read as a spot.
+  tri(g, 232, 228, 232, 240, 254, 234, "#3d7bd9");
+  tri(g, 408, 242, 408, 254, 430, 248, "#7fb069");
+}
+
 export function paintHarbor(g, roundIndex, changed) {
   const round = ROUNDS[roundIndex];
   const has = (id) => changed.has(id);
@@ -187,6 +233,7 @@ export function paintHarbor(g, roundIndex, changed) {
     const y = 296 + ((i * 47) % 104);
     g.fillRect(x, y, 26, 3);
   }
+  windowGlow(g, roundIndex);
   // Boats: the sail spot removes the middle boat's stripe.
   boat(g, 196, 292, "#7a4d16", "#f4ead8", true);
   boat(g, 268, 268, "#33506b", "#ffe3a3", !has("sail"));
@@ -199,6 +246,9 @@ export function paintHarbor(g, roundIndex, changed) {
   rect(g, 86, 308, 30, 28, "#9c7040");
   rect(g, 506, 262, 6, 62, "#33475e");
   disc(g, 509, 254, 11, has("lantern") ? "#5a6a7a" : "#ffd98a");
+  mastFlags(g);
+  ropeCoils(g);
+  fishCrates(g);
   // Buoy bobbing in the foreground.
   tri(g, 150, 368, 186, 368, 168, 330, has("buoy") ? "#3d7bd9" : "#d94f4f");
   rect(g, 158, 350, 20, 7, "#f4ead8");
