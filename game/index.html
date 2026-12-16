@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harborlight — Spot the Difference</title>
+    <link href="src/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <div class="title-block">
+          <h1>⚓ Harborlight</h1>
+          <p class="subtitle">Spot the difference between the two harbor paintings</p>
+        </div>
+        <div class="hud">
+          <div class="hud-box">
+            <span class="hud-label">Level</span><span id="level-name">1 · Dawn</span>
+          </div>
+          <div class="hud-box big">
+            <span class="hud-label">Found</span><span id="counter">0 / 5</span>
+          </div>
+          <div class="hud-box big">
+            <span class="hud-label">Remaining</span><span id="remaining">5</span>
+          </div>
+          <div class="hud-box">
+            <span class="hud-label">Score</span><span id="score">0</span>
+          </div>
+          <div class="hud-box">
+            <span class="hud-label">Time</span><span id="clock">2:00</span>
+          </div>
+        </div>
+      </header>
+      <div id="timer-track"><div id="timer-bar"></div></div>
+      <section id="panels">
+        <figure>
+          <canvas height="420" id="left" width="560"></canvas>
+          <figcaption>Original</figcaption>
+        </figure>
+        <figure>
+          <canvas height="420" id="right" width="560"></canvas>
+          <figcaption>Copy — click a difference on either painting</figcaption>
+        </figure>
+        <div hidden id="overlay">
+          <h2 id="overlay-title">Level complete!</h2>
+          <p id="overlay-text"></p>
+          <button id="overlay-btn">Next level →</button>
+        </div>
+      </section>
+      <footer>
+        <div class="controls">
+          <button id="hint-btn">💡 Hint (<span id="hints-left">3</span>)</button>
+          <button id="restart-btn">↻ Restart level</button>
+          <button id="sound-btn">🔊 Sound on</button>
+          <span class="level-btns">
+            <button class="level-btn active" data-level="0">1 Dawn</button>
+            <button class="level-btn" data-level="1">2 Noon</button>
+            <button class="level-btn" data-level="2">3 Dusk</button>
+          </span>
+        </div>
+        <p id="message">Find all 5 differences before the light fades. Wrong clicks cost 5 seconds.</p>
+        <p class="keys">
+          Mouse: click a difference · Keyboard: arrows move the ring, Enter marks, H = hint, R = restart
+        </p>
+      </footer>
+    </main>
+    <script src="src/main.js" type="module"></script>
+  </body>
+</html>
