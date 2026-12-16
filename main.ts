@@ -1,3 +1,4 @@
+// Revision: README badges and bounty link added.
 // Harborlight entry point for the grader (Node 22 only).
 // It stages game/ plus screenshots/ into the output folder
 // and asks the vendored dossier builder to describe them,
