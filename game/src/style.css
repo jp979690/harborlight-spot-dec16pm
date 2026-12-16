@@ -1,7 +1,7 @@
-/* Harborlight hangs its two paintings in a lamplit gallery. */
-* {
-  box-sizing: border-box;
-}
+/* Harborlight gallery styling, rewritten Dec 16: two framed
+   harbour paintings under lamplight, gold HUD boxes above,
+   controls and hints below. */
+* { box-sizing: border-box; }
 body {
   background: radial-gradient(1200px 700px at 50% -10%, #2c4a63, #16283a 60%, #0e1a28);
   color: #f4ead8;
@@ -9,11 +9,7 @@ body {
   margin: 0;
   min-height: 100vh;
 }
-#app {
-  margin: 0 auto;
-  max-width: 1220px;
-  padding: 18px 22px 26px;
-}
+#app { margin: 0 auto; max-width: 1220px; padding: 18px 22px 26px; }
 header {
   align-items: flex-end;
   display: flex;
@@ -28,16 +24,8 @@ h1 {
   margin: 0;
   text-shadow: 0 2px 0 #7a4d16;
 }
-.subtitle {
-  color: #c9d6e2;
-  font-size: 16px;
-  font-style: italic;
-  margin: 4px 0 0;
-}
-.hud {
-  display: flex;
-  gap: 10px;
-}
+.subtitle { color: #c9d6e2; font-size: 16px; font-style: italic; margin: 4px 0 0; }
+.hud { display: flex; gap: 10px; }
 .hud-box {
   background: rgba(255, 248, 230, 0.08);
   border: 1px solid rgba(255, 217, 138, 0.45);
@@ -46,9 +34,7 @@ h1 {
   padding: 7px 14px;
   text-align: center;
 }
-.hud-box.big {
-  background: rgba(255, 217, 138, 0.16);
-}
+.hud-box.big { background: rgba(255, 217, 138, 0.16); }
 .hud-label {
   color: #ffd98a;
   display: block;
@@ -56,10 +42,7 @@ h1 {
   letter-spacing: 2px;
   text-transform: uppercase;
 }
-.hud-box span:last-child {
-  font-size: 22px;
-  font-weight: bold;
-}
+.hud-box span:last-child { font-size: 22px; font-weight: bold; }
 #timer-track {
   background: rgba(255, 255, 255, 0.12);
   border-radius: 7px;
@@ -74,19 +57,9 @@ h1 {
   transition: width 0.25s linear;
   width: 100%;
 }
-#timer-bar.low {
-  background: linear-gradient(90deg, #e05252, #ff8a5c);
-}
-#panels {
-  display: flex;
-  gap: 22px;
-  justify-content: center;
-  position: relative;
-}
-figure {
-  margin: 0;
-  text-align: center;
-}
+#timer-bar.low { background: linear-gradient(90deg, #e05252, #ff8a5c); }
+#panels { display: flex; gap: 22px; justify-content: center; position: relative; }
+figure { margin: 0; text-align: center; }
 canvas {
   background: #87b5cc;
   border: 10px solid #6b4423;
@@ -97,11 +70,7 @@ canvas {
   outline: 3px solid #a97c46;
   width: 560px;
 }
-figcaption {
-  color: #c9d6e2;
-  font-style: italic;
-  margin-top: 9px;
-}
+figcaption { color: #c9d6e2; font-style: italic; margin-top: 9px; }
 #overlay {
   align-items: center;
   background: rgba(10, 22, 36, 0.72);
@@ -114,18 +83,9 @@ figcaption {
   position: absolute;
   text-align: center;
 }
-#overlay[hidden] {
-  display: none;
-}
-#overlay h2 {
-  color: #ffd98a;
-  font-size: 44px;
-  margin: 0;
-}
-#overlay p {
-  font-size: 19px;
-  margin: 0;
-}
+#overlay[hidden] { display: none; }
+#overlay h2 { color: #ffd98a; font-size: 44px; margin: 0; }
+#overlay p { font-size: 19px; margin: 0; }
 button {
   background: linear-gradient(#ffe3a3, #ffc65c);
   border: 1px solid #a97c46;
@@ -137,16 +97,9 @@ button {
   font-weight: bold;
   padding: 9px 18px;
 }
-button:hover {
-  filter: brightness(1.07);
-}
-button:active {
-  transform: translateY(1px);
-}
-footer {
-  margin-top: 16px;
-  text-align: center;
-}
+button:hover { filter: brightness(1.07); }
+button:active { transform: translateY(1px); }
+footer { margin-top: 16px; text-align: center; }
 .controls {
   align-items: center;
   display: flex;
@@ -159,32 +112,12 @@ footer {
   border-color: rgba(255, 217, 138, 0.5);
   color: #f4ead8;
 }
-.level-btn.active {
-  background: linear-gradient(#ffe3a3, #ffc65c);
-  color: #2b1d0c;
-}
-#message {
-  font-size: 18px;
-  margin: 12px 0 2px;
-  min-height: 24px;
-}
-.keys {
-  color: #93a9bd;
-  font-size: 13px;
-  margin: 2px 0 0;
-}
-.shake {
-  animation: shake 0.35s;
-}
+.level-btn.active { background: linear-gradient(#ffe3a3, #ffc65c); color: #2b1d0c; }
+#message { font-size: 18px; margin: 12px 0 2px; min-height: 24px; }
+.keys { color: #93a9bd; font-size: 13px; margin: 2px 0 0; }
+.shake { animation: shake 0.35s; }
 @keyframes shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-7px);
-  }
-  75% {
-    transform: translateX(7px);
-  }
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
 }
